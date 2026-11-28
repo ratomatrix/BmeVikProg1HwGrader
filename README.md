@@ -43,10 +43,20 @@ Both `input/` and `output/` are listed in `.gitignore` to keep student submissio
 
 1. **Set up your environment** by following [environment-setup.md](./environment-setup.md).
 2. **Place student submissions** in subfolders under `input/` (e.g., `input/<student_folder>/`).
-3. **Run automated checks** on a student's submission folder:
-   ```powershell
-   python .agents/skills/grade-student/scripts/check_submission.py "input/<student_folder>"
-   ```
-   *(Pass `--args ...`, `--stdin-text "..."`, or `--include-dir "./grading_includes"` as needed; run with `--help` for all options.)*
-4. **Complete manual code, documentation, and defense checks** using [grading-checklist-and-rubric.md](./grading-checklist-and-rubric.md) (or invoke the `grade-student` skill), saving reports to `output/<student_folder>.md`.
-5. **Or batch-grade everything** by running `python .agents/skills/grade-all-students/scripts/batch_check_submissions.py` (or invoking the `grade-all-students` skill), which evaluates all `input/` subfolders and produces `output/grading-summary.md` via `summarize-gradings`.
+3. **Grade the submissions** using either an AI agent or the standalone Python scripts:
+   - **Option A — Agent-based (Recommended):**
+     Open the repository in an AI agent that supports `.agents/skills/` (e.g., VS Code) and ask it to:
+     - **Grade a single student:** invoke the `grade-student` skill (e.g., *"Grade `input/<student_folder>`"*), which runs the automated checks, evaluates code, documentation, and defense criteria against [grading-checklist-and-rubric.md](./grading-checklist-and-rubric.md), and saves `output/<student_folder>.md`.
+     - **Batch-grade all students:** invoke the `grade-all-students` skill (e.g., *"Grade all students in `input/`"*), which evaluates every subfolder under `input/` and produces `output/grading-summary.md` via `summarize-gradings`.
+   - **Option B — Manual Python calls:**
+     - **Single student:** run automated checks on a submission folder:
+       ```powershell
+       python .agents/skills/grade-student/scripts/check_submission.py "input/<student_folder>"
+       ```
+       *(Pass `--args ...`, `--stdin-text "..."`, or `--include-dir "./grading_includes"` as needed; run with `--help` for all options.)*
+       Then complete the manual code, documentation, and defense checks using [grading-checklist-and-rubric.md](./grading-checklist-and-rubric.md), saving the report to `output/<student_folder>.md`.
+     - **Batch-grade all students:** run automated checks in parallel across all `input/` subfolders:
+       ```powershell
+       python .agents/skills/grade-all-students/scripts/batch_check_submissions.py
+       ```
+       Then complete the manual reviews and compile `output/grading-summary.md`.
