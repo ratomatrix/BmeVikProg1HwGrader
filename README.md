@@ -1,6 +1,6 @@
 # BME VIK Prog1 Homework Grading Toolkit (BMEVIHIAA01)
 
-Tools, checklists, and grading guidelines for evaluating **1st-year Programming 1 (A programozás alapjai 1 — BMEVIHIAA01)** C homework submissions on Windows using **MinGW GCC** and **WSL2 (GCC + Valgrind)**.
+Tools, checklists, and grading guidelines for evaluating **1st-year Programming 1 (A programozás alapjai 1 — BMEVIHIAA01)** C homework submissions on Windows using **MinGW GCC** and **WSL2 (GCC + Valgrind)**. (Linux/Unix support may also be added in the future.)
 
 It combines the power of deterministic tools (like mentioned above) with AI-based support for human-like understanding of the overall tasks.
 
@@ -42,6 +42,7 @@ Both `input/` and `output/` are listed in `.gitignore` to keep student submissio
 ## Quick Start
 
 1. **Set up your environment** by following [environment-setup.md](./environment-setup.md).
+   If an AI agent is already installed, it is best to ask it to do all the rest of the installation.
 2. **Place student submissions** in subfolders under `input/` (e.g., `input/<student_folder>/`).
 3. **Grade the submissions** using either an AI agent or the standalone Python scripts:
    - **Option A — Agent-based (Recommended):**

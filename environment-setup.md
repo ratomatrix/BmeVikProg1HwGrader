@@ -1,6 +1,8 @@
 # Grading Environment Setup (WSL + GCC + Valgrind)
 
-This guide sets up the grading environment for **BMEVIHIAA01 (A programozás alapjai 1)** Phase 3 C homework submissions on Windows, using **MinGW GCC** (to verify the official compilation requirement), **Python 3.11+** (to run the automated grading script), and **WSL2 with GCC + Valgrind** (for memory-leak and runtime verification).
+This guide sets up the grading environment for **BMEVIHIAA01 (A programozás alapjai 1)** C homework submissions (up to "Phase 3") on Windows, using **MinGW GCC** (to verify the official compilation requirement), **Python 3.11+** (to run the automated grading script), and **WSL2 with GCC + Valgrind** (for memory-leak and runtime verification).
+
+Linux/Unix support may also be added in the future on-demand.
 
 ---
 
