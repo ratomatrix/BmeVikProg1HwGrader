@@ -36,6 +36,8 @@ SUSPICIOUS_PATTERNS: list[tuple[str, str]] = [
     (r'#\s*include\s*[<"]conio\.h[>"]', "Non-standard <conio.h>"),
     (r'#\s*include\s*[<"]windows\.h[>"]', "Non-standard <windows.h>"),
     (r'#\s*include\s*[<"]debugmalloc\.h[>"]', "Uses debugmalloc.h"),
+    (r"\bwhile\s*\(\s*getchar\s*\(\s*\)\s*!=\s*'\\n'\s*\)", "getchar() flush loop without EOF check (hangs on EOF)"),
+    (r"""["'][A-Za-z]:\\\\""", "Hardcoded Windows absolute path"),
 ]
 
 
@@ -121,6 +123,20 @@ def scan_c_files(c_files: list[Path], h_files: list[Path]) -> dict[str, Any]:
                     findings.append(
                         {"file": path.name, "line": lineno, "issue": desc, "code": line.strip()}
                     )
+            if path.suffix == ".h" and path.name.lower() != "debugmalloc.h" and re.search(r"\b(printf|scanf|fopen|malloc)\s*\(", line):
+                findings.append(
+                    {"file": path.name, "line": lineno, "issue": "Implementation call inside .h header", "code": line.strip()}
+                )
+
+    if total_lines > 50 and (comment_lines / total_lines) < 0.05:
+        findings.append(
+            {
+                "file": "(overall)",
+                "line": 0,
+                "issue": f"Low comment ratio ({comment_lines}/{total_lines} lines, {comment_lines / total_lines:.1%})",
+                "code": "",
+            }
+        )
 
     return {
         "total_lines": total_lines,
@@ -231,7 +247,8 @@ def check_wsl_valgrind(
         )
 
     if timed_out:
-        return {"status": "TIMEOUT", "timeout_seconds": timeout, "stdout": out, "stderr": err}
+        status = "NO_STDIN_TIMEOUT" if stdin_bytes is None else "TIMEOUT"
+        return {"status": status, "timeout_seconds": timeout, "stdout": out, "stderr": err}
 
     vg_stats = parse_valgrind(err)
     has_leaks = any(
@@ -240,8 +257,14 @@ def check_wsl_valgrind(
     )
     has_errors = vg_stats.get("errors", 0) > 0
 
+    h_lower = {f.name.lower(): f.name for f in h_files}
+    inc_err = re.search(r"fatal error:\s*([^\s:]+):\s*No such file or directory", err)
+    is_case_mismatch = bool(inc_err and inc_err.group(1).lower() in h_lower)
+
     if rc == 0 and not has_leaks and not has_errors:
         status = "PASS"
+    elif is_case_mismatch:
+        status = "CASE_MISMATCH"
     elif rc == 42 or has_leaks or has_errors:
         status = "FAIL"
     else:

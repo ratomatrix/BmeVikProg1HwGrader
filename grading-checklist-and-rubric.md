@@ -62,16 +62,16 @@ cppcheck --enable=warning,performance,portability --inconclusive --quiet .
 
 1. **Memory & Resource Safety**
    - Valgrind reports `0 bytes in 0 blocks` lost (`definitely lost`, `indirectly lost`, `possibly lost` = 0) on both normal execution and error-exit paths.
-   - No invalid reads/writes, use-after-free, or uninitialized value errors.
-   - Every `fopen()` is checked for `NULL` and paired with `fclose()`.
+   - No invalid reads/writes, use-after-free, or uninitialized value errors (watch for unchecked `scanf()` leaving local variables uninitialized).
+   - Every `fopen()` is checked for `NULL` and paired with `fclose()` **inside** the non-`NULL` branch (never `fclose(NULL)`).
 
 2. **Hard Course & Algorithmic Requirements**
-   - **Text file handling**: Reads/writes text files properly.
+   - **Text file handling**: Reads/writes text files properly (watch for `strtok(NULL, ";")` skipping consecutive delimiters `;;` on empty fields).
    - **Single-pass sequential read**: Files are read **only once** sequentially. No `rewind()`, no double `fopen()` pass to count lines first, and **no** querying file size via OS (`stat()`) or `fseek(..., SEEK_END)` + `ftell()`.
    - **Valid dynamic data structure**: Uses a real dynamic data structure (linked list, comb list / *fésűs lista*, tree, hash table, etc.). **A dynamically resizing array (`realloc` array) is NOT accepted.**
    - **No duplicate storage**: Data is linked/referenced rather than stored redundantly multiple times.
    - **No universal catch-all type**: Purpose-built `struct`s matching the domain (not one generic type for everything).
-   - **String processing**: Proper C string handling (handles spaces where expected, no `gets()`).
+   - **String processing & stdin handling**: Proper C string handling (handles spaces where expected, no `gets()`). Watch for `while (getchar() != '\n');` without `!= EOF` (infinite loop on EOF) and exact-width `fgets(buf, sizeof(buf), stdin)` (e.g., `char datum[11]` for `YYYY-MM-DD`) leaving `'\n'` in `stdin`.
 
 3. **Code Structure & Decomposition**
    - **No monolithic `main()`**: A ~100-line `main()` is not acceptable.
@@ -88,7 +88,9 @@ cppcheck --enable=warning,performance,portability --inconclusive --quiet .
    - **Overly complex / non-course constructs for a 1st-year student**: Unnecessary `void *` generic abstractions, function pointers/callbacks, `qsort`/`bsearch` with custom comparators, variadic functions, complex preprocessor macros, POSIX-only functions (`getline`, `strtok_r`), `errno`/`strerror`, or `stdint.h` types used where standard Prog1 C idioms are expected.
    - **Typical AI-written style**:
      - Unnaturally uniform Doxygen-style docstrings (`@brief`, `@param`, `@return`) on trivial helpers, or verbose "narrator" inline comments explaining obvious lines (`// Check if memory allocation succeeded`).
-     - Consistent enterprise/defensive boilerplate rare in 1st-year code (e.g., strict `const`-correctness on every parameter, `size_t` + `SIZE_MAX` overflow guards, `enum` error-code returns everywhere, elaborate `snprintf`/input-flushing wrappers).
+     - Frequent `const` and `static` usages (e.g., strict `const`-correctness on parameters/pointers, or `static` helper functions and file-scope variables), which are rare in 1st-year Prog1 student code.
+     - Consistent enterprise/defensive boilerplate rare in 1st-year code (e.g., `size_t` + `SIZE_MAX` overflow guards, `enum` error-code returns everywhere, elaborate `snprintf`/input-flushing wrappers).
+     - Complete absence of typos or grammatical slips across all comments, UI strings, and documentation (both in Hungarian and English), which is unusual for handwritten 1st-year submissions.
      - Language or style inconsistency (e.g., polished English comments/identifiers alongside Hungarian UI strings or documentation, or abrupt shifts between `snake_case` and `camelCase` across functions).
    - **Code–documentation mismatch**: Submitted code uses significantly more sophisticated patterns or different structures/algorithms than described in the student's Phase 2 documentation.
    - **Reporting requirement**: Stylistic suspicion alone is not an automatic fail, **but any suspected AI-written code must be clearly noted and highlighted in the grading report** (citing specific files/constructs) so it can be verified during the in-person defense (*védés*).
@@ -142,17 +144,15 @@ Award **4 points** if **all** of the following hold:
 - [x] Documentation is submitted.
 
 ### C. Remaining 6 Points (Quality & Completeness)
-Distribute the remaining **6 points** according to the following criteria (guidelines from `4.x. Oktatói tudnivalók`):
+Distribute the remaining **6 points** according to the following criteria (default 6-point split shown below; weights may be adjusted flexibly while keeping **Documentation Quality at max 2 points** and **Total = 10 points**):
 
-| Criterion | Max Pts | Evaluation Focus |
+| Criterion | Default (Max) | Evaluation Focus |
 | :--- | :---: | :--- |
-| **1. Meaningful Segmentation** | **1.5** | Clear, single-responsibility functions; user I/O separated from logic; no 100-line `main()`; no unnecessary code duplication. |
-| **2. Efficient Data Structure Implementation** | **1.5** | Well-chosen dynamic structure for the task; clean separation of payload data (`struct`) and list/tree administration; no duplicate data; efficient algorithms. |
+| **1. Meaningful Segmentation** | **1.25** *(1.5)* | Clear, single-responsibility functions; user I/O separated from logic; no 100-line `main()`; no unnecessary code duplication; implementations in `.c` (not `.h`). |
+| **2. Efficient Data Structure Implementation** | **1.25** *(1.5)* | Well-chosen dynamic structure for the task; clean separation of payload data (`struct`) and list/tree administration; no duplicate data; efficient algorithms. |
 | **3. Input & Error Handling** | **1.0** | Handles missing/unreadable files gracefully without crashing; handles invalid user/menu input (e.g., `-83`); handles spaces in string inputs properly. |
 | **4. Identifiers, Comments & Structure** | **1.0** | Meaningful variable/function/type names; readable layout; file, type, and function comments clearly explain purpose, parameters, and return values. |
-| **5. Documentation Quality** | **1.0 – 2.0** | **Max 2 points out of 10.** Clear user, programmer (diagrams + algorithms matching code), and test documentation (text-form test data + edge cases). |
-
-*(Adjust weights within the 6-point pool flexibly as needed, keeping **Documentation Quality at max 2 points** and **Total = 10 points**.)*
+| **5. Documentation Quality** | **1.5** *(max 2.0)* | **Max 2 points out of 10.** Clear user, programmer (diagrams + algorithms matching code), and test documentation (text-form test data + edge cases). |
 
 ### D. In-Person Defense (*Védés*) Quick Check
 - Only allow a student to defend **after** you have seen/checked their submitted code.

@@ -35,8 +35,8 @@ Useful flags:
 Review the script's output for:
 - File inventory (`.c`/`.h`, `.txt`, `.pdf`/`.docx`/`.zip` documentation; `.zip` archives containing `.c`/`.h` sources are automatically extracted to a temporary directory for checking, and `stdinput.txt`/`stdin.txt` is auto-fed to Valgrind when no `--stdin-*` flag is given).
 - MinGW GCC compilation status and warnings.
-- WSL2 `gcc` + `valgrind` memory-leak and error summary.
-- Static heuristic flags (e.g., `realloc`, `rewind`, `fseek(..., SEEK_END)`, `gets`, `conio.h`, `main()` length, `fopen`/`fclose` balance, comment ratio).
+- WSL2 `gcc` + `valgrind` memory-leak and error summary. If `Valgrind` reports `NO_STDIN_TIMEOUT` (or `TIMEOUT` on an interactive menu), inspect the program's menu/input flow and re-run `check_submission.py` with `--stdin-text` (covering normal options, multi-word spaces, invalid menu `-83`, and clean exit) **plus** a separate missing-file check. If it reports `CASE_MISMATCH`, verify in WSL2 with matched casing (do not penalize Windows case-insensitivity).
+- Static heuristic flags (e.g., `realloc`, `rewind`, `fseek(..., SEEK_END)`, `gets`, `conio.h`, `getchar()` EOF loops, hardcoded Windows paths, `.h` implementation calls, `main()` length, `fopen`/`fclose` balance, low comment ratio).
 
 ### 2. Inspect Code Manually
 Read the student's `.c`/`.h` files and verify all manual aspects in **Section 1.B** of [grading-checklist-and-rubric.md](../../../grading-checklist-and-rubric.md):
@@ -44,7 +44,7 @@ Read the student's `.c`/`.h` files and verify all manual aspects in **Section 1.
 - Real dynamic data structure (no resizing arrays) and no duplicate/universal-struct storage.
 - Proper decomposition (no ~100-line `main()`, I/O separated from logic, no code duplication).
 - Comments (file, custom types/structs, and functions) and meaningful identifiers.
-- **AI-generated code indicators** (Section 1.B.5 of [grading-checklist-and-rubric.md](../../../grading-checklist-and-rubric.md)): Watch for overly advanced C constructs for a 1st-year student, typical AI-written comment/boilerplate style, or mismatches between the code and the student's documentation.
+- **AI-generated code indicators** (Section 1.B.5 of [grading-checklist-and-rubric.md](../../../grading-checklist-and-rubric.md)): Watch for `const`, `static` and `extern` usages (e.g., `const`-correct parameters, `static` helper functions/variables), overly advanced C constructs for a 1st-year student, typical AI-written comment/boilerplate style, a complete lack of typos (in both Hungarian and English), or mismatches between the code and the student's documentation.
 - Run additional manual edge-case tests (missing file, spaces in input, multiple datasets) if not already covered by step 1.
 
 ### 3. Inspect Documentation
@@ -58,10 +58,10 @@ Apply the **10-point rubric** in **Section 3** of [grading-checklist-and-rubric.
 1. Check **Hard Gates** first (compiles, commented, core requirements met).
 2. Verify **Base 4 Points** criteria.
 3. Score the **Remaining 6 Points** (capping Documentation Quality at **max 2 points**).
-4. Summarize:
+4. Summarize with a consistent header block at the top of the report:
    - **Submitter** (student name and 6-character Neptun code; if not found in the submission, note `Unknown (not specified)`).
    - **Topic** (homework topic).
-   - **Total Score (X / 10)** and Pass/Fail status (min 4 to pass).
+   - **Total Score (`X.X / 10`)** and Pass/Fail status (min 4 to pass).
    - **AI-Authorship Suspicion Highlight** (whenever suspicious): Place a prominent callout/section (e.g., `> [!WARNING] Suspected AI-Generated Code`) near the top of the report detailing the exact files, line ranges, and constructs/style patterns that appear AI-written or too advanced for a 1st-year student.
    - **Automated Check Results** (MinGW, Valgrind, static flags).
    - **Code & Documentation Findings** (strengths, deductions, and issues to fix).

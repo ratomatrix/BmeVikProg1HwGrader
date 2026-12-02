@@ -58,6 +58,6 @@ Both `input/` and `output/` are listed in `.gitignore` to keep student submissio
        Then complete the manual code, documentation, and defense checks using [grading-checklist-and-rubric.md](./grading-checklist-and-rubric.md), saving the report to `output/<student_folder>.md`.
      - **Batch-grade all students:** run automated checks in parallel across all `input/` subfolders:
        ```powershell
-       python .agents/skills/grade-all-students/scripts/batch_check_submissions.py
+       python .agents/skills/grade-all-students/scripts/batch_check_submissions.py --json-out output/_batch_checks.json
        ```
-       Then complete the manual reviews and compile `output/grading-summary.md`.
+       Then complete the manual reviews and compile `output/grading-summary.md` (interactive programs without `stdinput.txt` will report `NO_STDIN_TIMEOUT` in the initial pass and should be re-checked with `--stdin-text`; `output/_batch_checks.json` is gitignored).

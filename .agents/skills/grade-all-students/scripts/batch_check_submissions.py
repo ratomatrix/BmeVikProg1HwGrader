@@ -154,13 +154,13 @@ def main() -> int:
         findings = data["static_scan"]["findings"]
         mg = data["mingw"]
         vg = data["wsl_valgrind"]
-        if findings or mg["status"] != "PASS" or vg["status"] not in ("PASS", "SKIPPED"):
+        if findings or mg["status"] != "PASS" or vg["status"] not in ("PASS", "SKIP", "SKIPPED"):
             print(f"\n[{name}]")
             for f in findings:
                 print(f"  - Static: {f['file']}:{f['line']} {f['issue']}")
             if mg["status"] != "PASS":
                 print(f"  - MinGW ({mg['status']}): {mg.get('output', '')[:200]}")
-            if vg["status"] not in ("PASS", "SKIPPED"):
+            if vg["status"] not in ("PASS", "SKIP", "SKIPPED"):
                 print(f"  - Valgrind ({vg['status']}): {vg.get('valgrind') or vg.get('stderr', '')[:200]}")
 
     return 0

@@ -32,10 +32,11 @@ Useful flags:
 Iterate over every non-hidden subfolder `input/<student_folder>/` (skipping any already graded if resuming):
 
 1. Follow the **`grade-student`** skill (`.agents/skills/grade-student/SKILL.md`) for that student:
-   - Use the automated check results from Step 1 (and re-run `check_submission.py` with custom `--args` or `--stdin-text` if the student's program requires specific CLI arguments or interactive input).
+   - Use the automated check results from Step 1 (and re-run `check_submission.py` with custom `--args` or `--stdin-text` whenever Valgrind reports `NO_STDIN_TIMEOUT`/`TIMEOUT`, or to test missing-file and edge-case paths).
    - Inspect the C source files manually (Section 1.B of `grading-checklist-and-rubric.md`, including **AI-generated code indicators**).
    - Inspect the documentation (`.pdf`, `.docx`, or `.zip` Doxygen HTML) against Section 2.
    - Apply the 10-point rubric (Section 3).
+   - Keep any temporary extraction/test files out of the repository root (use `check_submission.py` or a scratch directory).
 2. Save the student's report to `output/<student_folder>.md` (or `output/<student_folder>_<Student_Name>.md` if `<student_folder>` does not contain the student's name in any way and the name is known).
 
 > [!TIP]
