@@ -31,7 +31,7 @@ Useful flags:
 ### 2. Grade Each Student (`grade-student`)
 Iterate over every non-hidden subfolder `input/<student_folder>/` (skipping any already graded if resuming):
 
-1. Follow the **`grade-student`** skill (`.agents/skills/grade-student/SKILL.md`) for that student:
+1. Follow the **`grade-student`** skill (`.agents/skills/grade-student/SKILL.md`) and its unified report template (`.agents/skills/grade-student/assets/report-template.md`) for that student:
    - Use the automated check results from Step 1 (and re-run `check_submission.py` with custom `--args` or `--stdin-text` whenever Valgrind reports `NO_STDIN_TIMEOUT`/`TIMEOUT`, or to test missing-file and edge-case paths).
    - Inspect the C source files manually (Section 1.B of `grading-checklist-and-rubric.md`, including **AI-generated code indicators**).
    - Inspect the documentation (`.pdf`, `.docx`, or `.zip` Doxygen HTML) against Section 2.
@@ -40,7 +40,7 @@ Iterate over every non-hidden subfolder `input/<student_folder>/` (skipping any 
 2. Save the student's report to `output/<student_folder>.md` (or `output/<student_folder>_<Student_Name>.md` if `<student_folder>` does not contain the student's name in any way and the name is known).
 
 > [!TIP]
-> If your AI agent supports parallel subagents, you may run independent `grade-student` evaluations concurrently; otherwise, process them sequentially in a loop.
+> If your AI agent supports parallel subagents, you may run independent `grade-student` evaluations concurrently; otherwise, process them sequentially in a loop. Always pass the `report-template.md` path to subagents so every report follows the exact same format.
 
 ### 3. Summarize All Gradings (`summarize-gradings`)
-Once all student reports are saved in `output/`, follow the **`summarize-gradings`** skill (`.agents/skills/summarize-gradings/SKILL.md`) to collect all `output/*.md` reports (excluding `grading-summary.md`) and write the consolidated summary table to `output/grading-summary.md`.
+Once all student reports are saved in `output/`, follow the **`summarize-gradings`** skill (`.agents/skills/summarize-gradings/SKILL.md`) and its summary template (`.agents/skills/summarize-gradings/assets/summary-template.md`) to collect all `output/*.md` reports (excluding `grading-summary.md`) and write the consolidated summary table to `output/grading-summary.md`.

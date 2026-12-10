@@ -58,14 +58,13 @@ Apply the **10-point rubric** in **Section 3** of [grading-checklist-and-rubric.
 1. Check **Hard Gates** first (compiles, commented, core requirements met).
 2. Verify **Base 4 Points** criteria.
 3. Score the **Remaining 6 Points** (capping Documentation Quality at **max 2 points**).
-4. Summarize with a consistent header block at the top of the report:
-   - **Submitter** (student name and 6-character Neptun code; if not found in the submission, note `Unknown (not specified)`).
-   - **Topic** (homework topic).
-   - **Total Score (`X.X / 10`)** and Pass/Fail status (min 4 to pass).
-   - **AI-Authorship Suspicion Highlight** (whenever suspicious): Place a prominent callout/section (e.g., `> [!WARNING] Suspected AI-Generated Code`) near the top of the report detailing the exact files, line ranges, and constructs/style patterns that appear AI-written or too advanced for a 1st-year student.
-   - **Automated Check Results** (MinGW, Valgrind, static flags).
-   - **Code & Documentation Findings** (strengths, deductions, and issues to fix).
-   - **Suggested Defense (*Védés*) Questions** tailored to the student's implementation (including targeted authorship-verification questions for any AI-flagged constructs).
+4. **Format the Report Strictly Using the Template:** Read and follow [report-template.md](./assets/report-template.md) **verbatim** for section headings, metadata keys, table columns, criterion names, and score formatting (`**X.X / 10**` or `**X.XX / 10**` for quarter-points):
+   - **Header block:** `# Grading Report: <Student Name> (<NEPTUN>)`, followed by `- **Submitter:**` (use `Unknown (not specified)` if missing), `- **Submission Folder:**`, `- **Topic:**`, `- **Submitted Files:**`, and `- **Total Score:** **<X.X / 10>** — **<PASS | FAIL | REJECTED>**`.
+   - **AI-Authorship Callout:** Include the `> [!WARNING]` block titled `**Authorship / Defense Verification Note**` directly below the metadata whenever AI indicators are detected (citing exact files, line ranges, and constructs); omit it if clean.
+   - **Section 1 (`## 1. Automated Check Results`):** Use the 4-row Markdown table (`MinGW GCC`, `WSL2 Valgrind (Default / stdin)`, `WSL2 Valgrind (Missing File / Edge Cases)`, `Static Heuristic Scan`).
+   - **Section 2 (`## 2. Code & Documentation Findings`):** Keep the exact 4 subsections: `### Strengths`, `### Issues & Deductions`, `### Documentation Inspection`, and `### Authorship / AI-Indicator Check`.
+   - **Section 3 (`## 3. Rubric Breakdown`):** Use the exact 4-column table (`Criterion | Score | Max | Remarks`) with the standard criterion rows and `Total` row.
+   - **Section 4 (`## 4. Suggested Defense (*Védés*) Questions`):** Numbered list of 4–5 targeted questions tailored to the student's code (including authorship-verification questions if flagged).
 5. Save the grading report under `output/` (creating `output/` if it does not exist) unless the user specifies a different output path or asks for chat-only output:
    - Follow the input folder name: `output/<student_folder>.md`.
    - If `<student_folder>` does not contain the student's name in any way (and the student's name is known), append the student's name using underscore(s) (e.g., `output/1_Kiss_Peter.md`).

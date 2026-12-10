@@ -35,18 +35,17 @@ For each student report, extract:
    - Hard-gate failures or major deductions (compilation errors, memory leaks, `realloc` array instead of dynamic structure, multi-pass file reading, missing/weak documentation).
    - Notable strengths or specific items to verify at the defense (*védés*).
 
-### 3. Generate the Summary Table
-Present a Markdown table sorted consistently (e.g., alphabetically by student name or by submission order):
+### 3. Generate the Summary Report Using the Template
+Read and follow [summary-template.md](./assets/summary-template.md) **verbatim** for the title, table columns, sorting, and overview structure:
+- **Sorting:** Sort student rows alphabetically by `<Last Name First Name>` (or by submission folder if the name is unknown).
+- **Columns:** `| Student | Topic | Grade (Points) | Most Important Remarks |`
+  - **Student:** `**<Last Name First Name>** (\`<NEPTUN>\`)`
+  - **Grade (Points):** `**<X.X / 10 (PASS|FAIL|REJECTED)>**`
+  - **Most Important Remarks:** Concise 1–3 sentences covering build/Valgrind status, AI/style note, key deductions/issues, and any defense verification note.
 
-```markdown
-| Student | Topic | Grade (Points) | Most Important Remarks |
-| :--- | :--- | :---: | :--- |
-| <Student Name / ID> | <Homework Topic> | <X / 10> | <Concise key remarks, deductions, AI suspicion if any> |
-```
+### 4. Add Overview & Save
+Below the table, include the exact `## Overview` block from [summary-template.md](./assets/summary-template.md):
+- **Total graded:** Count of students, Pass vs. Fail vs. Rejected breakdown, and average score (plus min–max range).
+- **Flagged for Defense (*Védés*):** Separate sub-lists for **AI-Authorship Indicators** and **Key Runtime / Critical Issues** (write `None.` if empty).
 
-### 4. Add Brief Overview & Save
-Below the table, include a short summary block:
-- **Total graded**: Count of students, Pass vs. Fail/Rejected breakdown, and average score.
-- **Flagged for Defense (*Védés*)**: List any students flagged for suspected AI-written code or borderline/hard-gate issues.
-
-Write the summary table and overview to `output/grading-summary.md` by default (creating `output/` if needed), or to any custom path specified by the user.
+Write the summary report to `output/grading-summary.md` by default (creating `output/` if needed), or to any custom path specified by the user.
